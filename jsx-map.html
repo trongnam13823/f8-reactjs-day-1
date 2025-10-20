@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>React JSX - Map Example</title>
+
+        <!-- React + ReactDOM + Babel CDN -->
+        <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                padding: 20px;
+            }
+
+            ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            li {
+                font-size: 16px;
+                padding: 6px 0;
+            }
+
+            .completed {
+                text-decoration: line-through;
+                color: #777;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="root"></div>
+
+        <script type="text/babel">
+            const tasks = [
+                { id: 1, title: "Nấu cơm", isCompleted: true },
+                { id: 2, title: "Quét nhà", isCompleted: false },
+                { id: 3, title: "Rửa bát", isCompleted: true },
+                { id: 4, title: "Nhặt rau", isCompleted: false },
+                { id: 5, title: "Lau nhà", isCompleted: false },
+            ];
+
+            function TaskList() {
+                return (
+                    <ul>
+                        {tasks.map((task) => (
+                            <li key={task.id} className={task.isCompleted ? "completed" : ""}>
+                                {task.title}
+                            </li>
+                        ))}
+                    </ul>
+                );
+            }
+
+            const root = ReactDOM.createRoot(document.getElementById("root"));
+            root.render(<TaskList />);
+        </script>
+    </body>
+</html>

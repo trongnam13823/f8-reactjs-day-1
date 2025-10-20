@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>React JSX Practice</title>
+
+        <!-- React & Babel CDN -->
+        <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+        <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                padding: 20px;
+            }
+
+            button,
+            a {
+                background: #e0e0e0;
+                border: none;
+                cursor: pointer;
+                padding: 10px 16px;
+                font-size: 14px;
+                transition: 0.2s;
+                margin: 5px;
+                display: inline-block;
+                text-decoration: none;
+                color: #000;
+            }
+
+            button:hover,
+            a:hover {
+                opacity: 0.8;
+            }
+
+            /* Button variants */
+            .btn-primary {
+                background: #007bff;
+                color: white;
+            }
+            .btn-primary:hover {
+                background: #3399ff;
+            }
+
+            .btn-rounded {
+                border-radius: 20px;
+            }
+
+            .btn-bordered {
+                border: 2px solid #007bff;
+                background: transparent;
+                color: #007bff;
+            }
+            .btn-bordered:hover {
+                background: #d0e6ff;
+            }
+
+            /* Size variants */
+            .btn-s {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .btn-m {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            .btn-l {
+                padding: 14px 24px;
+                font-size: 16px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="root"></div>
+
+        <script type="text/babel">
+            // Button Component
+            function Button({ primary, rounded, bordered, href, size = "m", children, ...rest }) {
+                const classNames = [
+                    `btn-${size}`,
+                    primary && "btn-primary",
+                    rounded && "btn-rounded",
+                    bordered && "btn-bordered",
+                ]
+                    .filter(Boolean)
+                    .join(" ");
+
+                const Tag = href ? "a" : "button";
+
+                return (
+                    <Tag {...rest} href={href} className={classNames}>
+                        {children}
+                    </Tag>
+                );
+            }
+
+            // Render Buttons
+            const App = () => (
+                <div>
+                    <h2>Demo Button Component</h2>
+                    <Button type="button">Button normal</Button>
+                    <Button type="submit" primary rounded bordered>
+                        Button primary rounded bordered
+                    </Button>
+                    <Button rounded>Button rounded</Button>
+                    <Button bordered>Button bordered</Button>
+                    <Button href="https://google.com" target="_blank" primary>
+                        Button link to Google
+                    </Button>
+                </div>
+            );
+
+            const root = ReactDOM.createRoot(document.getElementById("root"));
+            root.render(<App />);
+        </script>
+    </body>
+</html>
